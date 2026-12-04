@@ -353,7 +353,7 @@ impl App {
         self.host_shared = Some(shared);
         self.host_stop = Some(tx);
         self.host_running = true;
-        self.notice = Some((format!("串口服务启动中：{}", self.host.port), false));
+        self.notice = None;
     }
 
     fn stop_host(&mut self) {
@@ -361,6 +361,7 @@ impl App {
             let _ = tx.send(true);
         }
         self.host_running = false;
+        self.notice = None;
     }
 
     fn start_bridge(&mut self) {
