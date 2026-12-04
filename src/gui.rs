@@ -120,7 +120,7 @@ impl HostForm {
             flow: "none".to_string(),
             bind: "0.0.0.0:7001".to_string(),
             token,
-            record: true,
+            record: false,
             record_path: String::new(),
         }
     }
