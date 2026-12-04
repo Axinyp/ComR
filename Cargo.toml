@@ -1,0 +1,37 @@
+[package]
+name = "comr"
+version = "0.1.0"
+edition = "2021"
+description = "远程串口工具：POS 机串口远程调试接管"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+serialport = "4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "macros",
+    "net",
+    "io-util",
+    "io-std",
+    "time",
+    "sync",
+    "signal",
+] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+eframe = { version = "0.38.0", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "glow",
+] }
+tray-icon = "0.28.0"
+winit = "0.30.13"
+
+[profile.release]
+lto = true
+strip = true

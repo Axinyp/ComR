@@ -1,0 +1,4 @@
+# Git Bash 的 PATH 里有 coreutils 的 link.exe，会抢在 MSVC 链接器之前，
+# 显式固定链接器，避免 "link: extra operand" 之类的误链接。
+[target.x86_64-pc-windows-msvc]
+linker = "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe"
