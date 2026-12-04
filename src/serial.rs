@@ -108,7 +108,7 @@ pub fn open_exclusive(name: &str, settings: &Settings) -> anyhow::Result<Box<dyn
             anyhow::anyhow!(
                 "打开串口 {name} 失败：{e}\n\
                  排查：\n\
-                 - 端口被占用：先停止占用串口的程序（如 POS 秤服务），再启动 agent\n\
+                 - 端口被占用：先停止占用串口的业务程序，再启动 agent\n\
                  - 端口名错误：用 `comr ports` 确认实际端口\n\
                  - 驱动缺失：检查 USB 转串口驱动是否安装"
             )

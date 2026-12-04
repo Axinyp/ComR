@@ -16,7 +16,7 @@ use crate::serial::{self, Settings};
 pub struct BridgeArgs {
     /// 本地串口@远端地址：CNCA0@192.168.1.10:7001（加 --auto-vport 时只写远端地址）
     pub target: String,
-    /// 本地虚拟串口参数（需与远端秤一致）
+    /// 本地虚拟串口参数（需与远端设备一致）
     #[arg(long, default_value_t = 9600)]
     pub baud: u32,
     #[arg(long, default_value_t = 8)]

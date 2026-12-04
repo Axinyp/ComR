@@ -2,7 +2,7 @@
 name = "comr"
 version = "0.1.0"
 edition = "2021"
-description = "远程串口工具：POS 机串口远程调试接管"
+description = "远程串口工具：把现场机串口通过局域网临时接管到开发机"
 
 [dependencies]
 anyhow = "1"

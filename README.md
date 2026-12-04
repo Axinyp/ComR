@@ -1,16 +1,16 @@
 # comr
 
-远程串口工具：把 POS 机上的电子秤串口，通过局域网临时接管到开发机。
-一个 exe 两端都用 —— POS 机跑 agent 独占真实串口，开发机跑 GUI/命令行收发，或桥接到本机 com0com 虚拟口，让只认 `COMx` 的本地程序（.NET `SerialPort` 等）直接打开。
+远程串口工具：把现场机上的串口，通过局域网临时接管到开发机。
+一个 exe 两端都用 —— 现场机跑 agent 独占真实串口，开发机跑 GUI/命令行收发，或桥接到本机 com0com 虚拟口，让只认 `COMx` 的本地程序直接打开。
 
 ```
-POS 机                         局域网                    开发机
+现场机                         局域网                    开发机
 ┌─────────────┐          ┌──────────────┐         ┌─────────────────────┐
-│ 电子秤 COM8 │<--串口-->│ comr agent   │<--TCP-->│ comr gui / open      │
-│（被秤服务   │          │ 独占 COM8    │  +token │ comr bridge          │
+│ 串口设备    │<--串口-->│ comr agent   │<--TCP-->│ comr gui / open      │
+│（被业务程序 │          │ 独占 COM8    │  +token │ comr bridge          │
 │  独占）     │          │ 录流 JSONL   │         │  ↓                   │
 └─────────────┘          └──────────────┘         │ 本地虚拟口 COM22     │
-                                                  │ （.NET 程序直接打开）│
+                                                  │ （调试程序直接打开）│
                                                   └─────────────────────┘
 ```
 
@@ -20,7 +20,7 @@ POS 机                         局域网                    开发机
 
 | 子命令 | 在哪跑 | 作用 |
 |---|---|---|
-| `agent` | POS 机 | 独占串口，对局域网提供 TCP 透传，JSONL 录流；`--tray` 托盘常驻 |
+| `agent` | 现场机 | 独占串口，对局域网提供 TCP 透传，JSONL 录流；`--tray` 托盘常驻 |
 | `gui`（无参数双击同效） | 两端 | 「本机服务」启 agent；「远程调试」界面收发 / 一键桥接本地虚拟口 |
 | `open` | 开发机 | 命令行交互收发（HEX/文本、Ping RTT、统计） |
 | `bridge` | 开发机 | 把远端串口桥到本地 com0com 虚拟口，供本地程序直接打开 |
@@ -53,7 +53,7 @@ cargo test --release      # 单测（协议帧、HEX/转义解析、端口名规
 
 ```bat
 set COMR_TOKEN=你的口令
-comr.exe agent --port COM8          :: POS 机
+comr.exe agent --port COM8          :: 现场机
 comr.exe                            :: 开发机，双击进界面
 comr.exe open 192.168.1.10:7001     :: 命令行交互
 comr.exe bridge --auto-vport 192.168.1.10:7001
@@ -65,14 +65,14 @@ comr.exe bridge --auto-vport 192.168.1.10:7001
 
 - 口令只从环境变量 `COMR_TOKEN` 读，**不落盘**；`%APPDATA%\comr\gui.json` 只存上次目标、页签和宏。
 - 局域网明文 TCP + 口令鉴权，不要暴露到公网；跨网段走 VPN。
-- 不修改 POS 程序、不装过滤驱动，只做「接管式」临时调试；调试结束停服务即释放串口。
+- 不修改现场业务程序、不装过滤驱动，只做「接管式」临时调试；调试结束停服务即释放串口。
 
 ## 目录结构
 
 ```
 src/
   main.rs      子命令入口（界面命令在主线程跑 winit 事件循环）
-  agent.rs     POS 侧：串口独占、TCP 会话、托盘、统计
+  agent.rs     agent 端：串口独占、TCP 会话、托盘、统计
   client.rs    命令行交互端
   bridge.rs    桥接：远端串口 ↔ 本地 com0com 虚拟口
   gui.rs       egui 界面（本机服务 / 远程调试两页）

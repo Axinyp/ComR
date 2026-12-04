@@ -12,7 +12,7 @@ mod vport;
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
-#[command(name = "comr", version, about = "远程串口工具：POS 机串口远程调试接管")]
+#[command(name = "comr", version, about = "远程串口工具：把现场机串口通过局域网临时接管到开发机")]
 struct Cli {
     #[command(subcommand)]
     cmd: Option<Cmd>,
@@ -20,7 +20,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// POS 侧：独占串口，对局域网提供 TCP 透传（含 JSONL 录流）
+    /// 现场机侧：独占串口，对局域网提供 TCP 透传（含 JSONL 录流）
     Agent(agent::AgentArgs),
     /// 图形界面（不带参数双击 exe 也会直接进这里）
     Gui(gui::GuiArgs),
