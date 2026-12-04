@@ -49,6 +49,19 @@ cargo test --release      # 单测（协议帧、HEX/转义解析、端口名规
 
 `.cargo/config.toml` 固定了 MSVC 链接器绝对路径，防止 Git Bash 里 coreutils 的 `link.exe` 抢在前面；换机器需改成自己的 VS 路径。
 
+## 发布
+
+改 `Cargo.toml` 的 `version` 并提交推送后：
+
+```bash
+./release.sh              # 构建 + 打包 + 创建 GitHub Release 并上传附件
+./release.sh --draft      # 先建草稿
+./release.sh --skip-build # 复用已有产物
+DRY_RUN=1 ./release.sh    # 只打包，不调用 API
+```
+
+脚本要求工作区干净且本地 `main` 与 `origin/main` 一致；GitHub 凭据取 `GITHUB_TOKEN` 或本机 credential manager；需要代理时设 `COMR_PROXY`（如 `http://127.0.0.1:7897`）。产物在 `dist/`，不进版本库。
+
 ## 运行
 
 ```bat
