@@ -36,7 +36,7 @@ if [ -n "$(${GIT[@]} status --porcelain)" ]; then
   echo "工作区不干净，先提交再发版" >&2
   exit 1
 fi
-${GIT[@]} fetch -q origin main
+${GIT[@]} fetch -q origin main --tags
 LOCAL=$(${GIT[@]} rev-parse HEAD)
 REMOTE=$(${GIT[@]} rev-parse origin/main)
 if [ "$LOCAL" != "$REMOTE" ]; then
