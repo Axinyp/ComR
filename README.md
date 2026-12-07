@@ -101,4 +101,4 @@ tools/com0com/     随附的 com0com 3.0 安装包（桥接前置）
 
 ## 友情链接
 
-- [LINUX DO](https://linux.do)：真诚、友善、团结、专业，共建你我引以为荣之社区。Bambao 的很多反馈和建议都来自这里，感谢佬友们。
+- [LINUX DO](https://linux.do)：真诚、友善、团结、专业，共建你我引以为荣之社区。
